@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Referral Games</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(120deg, #f6d365, #fda085);
+        margin: 0;
+        padding: 20px;
+        text-align: center;
+        color: #333;
+    }
+    h1 {
+        font-size: 2.5em;
+        margin-bottom: 20px;
+        color: #fff;
+        text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+    }
+    .game-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 20px;
+    }
+    .game-card {
+        background-color: #fff;
+        border-radius: 15px;
+        padding: 20px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        transition: transform 0.3s, box-shadow 0.3s;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .game-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    }
+    .game-card img {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        margin-bottom: 15px;
+        border: 3px solid #28a745;
+    }
+    .game-card h3 {
+        margin: 10px 0 5px 0;
+        color: #28a745;
+        font-size: 1.4em;
+    }
+    .game-card p {
+        color: #555;
+        font-size: 14px;
+        text-align: center;
+        margin: 5px 0;
+    }
+    .game-card a {
+        margin-top: 10px;
+        padding: 10px 20px;
+        background-color: #28a745;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+        transition: background-color 0.3s;
+    }
+    .game-card a:hover {
+        background-color: #218838;
+    }
+</style>
+</head>
+<body>
+
+<h1>My Referral Games</h1>
+<div class="game-container" id="gameContainer"></div>
+
+<script>
+const games = [
+    {name:"AA Game Club", bonus:"Claim an additional Rs5,777 with your first deposit!", link:"https://invite.aagameclub.com/?code=K4SCSFS", code:"K4SCSFS", img:"https://via.placeholder.com/100"},
+    {name:"PX777K", bonus:"Claim an additional Rs477 with your first deposit!", link:"https://invite.px777k.com/?code=437PCSS", code:"437PCSS", img:"https://via.placeholder.com/100"},
+    {name:"66Game", bonus:"Claim an additional Rs5,777 with your first deposit!", link:"https://invite.66game.game/?code=YHI8DJS", code:"YHI8DJS", img:"https://via.placeholder.com/100"},
+    {name:"P77BB", bonus:"Claim an additional Rs5,777 with your first deposit!", link:"https://invite.p77bb.com/?code=AMAHDAS", code:"AMAHDAS", img:"https://via.placeholder.com/100"},
+    {name:"01Game", bonus:"Claim an additional Rs5,777 with your first deposit!", link:"https://invite.01game.info/?code=24HNFFS", code:"24HNFFS", img:"https://via.placeholder.com/100"},
+    {name:"WinINR21", bonus:"Claim an additional Rs777 with your first deposit!", link:"https://invite.wininr21.com/?code=HEFYLLS", code:"HEFYLLS", img:"https://via.placeholder.com/100"},
+    {name:"8Buzz", bonus:"Claim an additional Rs5,888 with your first deposit!", link:"https://invite.8.buzz/?code=GULTW4S", code:"GULTW4S", img:"https://via.placeholder.com/100"}
+];
+
+const container = document.getElementById('gameContainer');
+
+games.forEach(game => {
+    const card = document.createElement('div');
+    card.classList.add('game-card');
+    card.innerHTML = `
+        <img src="${game.img}" alt="${game.name}">
+        <h3>${game.name}</h3>
+        <p>${game.bonus}</p>
+        <a href="${game.link}" target="_blank">Play Now</a>
+        <p>Referral Code: <strong>${game.code}</strong></p>
+    `;
+    container.appendChild(card);
+});
+</script>
+
+</body>
+</html>
